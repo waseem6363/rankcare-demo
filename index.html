@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RankCare — SEO Link Building & Digital PR Insights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-soft: #f6f7f9;
+      --bg-footer: #181d23;
+      --text-main: #1e252b;
+      --text-muted: #5a6572;
+      --brand-red: #e05344;
+      --brand-gold: #f0b929;
+      --brand-gold-hover: #dfa718;
+      --border-light: #e5e8ec;
+      --shadow-sm: 0 4px 14px rgba(30, 37, 43, 0.05);
+      --shadow-md: 0 12px 28px rgba(30, 37, 43, 0.09);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header matching RankCare.net */
+    .rc-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .rc-nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .rc-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .rc-logo-icon {
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+    }
+
+    .rc-logo span.red {
+      color: var(--brand-red);
+    }
+
+    .rc-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .rc-nav-links a:hover,
+    .rc-nav-links a.active {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .rc-nav-cta {
+      background: var(--brand-gold);
+      color: #1e252b;
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 9px 18px;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+    }
+
+    .rc-nav-cta:hover {
+      background: var(--brand-gold-hover);
+    }
+
+    /* Hero Banner */
+    .rc-hero {
+      background: linear-gradient(180deg, #f8f9fb 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border-light);
+      padding: 56px 24px 44px;
+      text-align: center;
+    }
+
+    .rc-badge {
+      display: inline-block;
+      background: rgba(224, 83, 68, 0.1);
+      color: var(--brand-red);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .rc-hero h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.6px;
+      max-width: 760px;
+      margin: 0 auto 14px;
+      line-height: 1.2;
+    }
+
+    .rc-hero p {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Container */
+    .rc-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    /* Filter & Search Bar */
+    .rc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .rc-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .rc-tab {
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .rc-tab:hover {
+      border-color: var(--text-main);
+      color: var(--text-main);
+    }
+
+    .rc-tab.active {
+      background: var(--text-main);
+      border-color: var(--text-main);
+      color: #ffffff;
+    }
+
+    .rc-search {
+      position: relative;
+      min-width: 260px;
+      flex: 0 1 310px;
+    }
+
+    .rc-search input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: var(--bg-soft);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .rc-search input:focus {
+      border-color: var(--brand-red);
+      background: #ffffff;
+    }
+
+    .rc-search svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    /* Featured Spotlight Post */
+    .rc-featured {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 36px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .rc-featured:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .rc-featured-visual {
+      background: linear-gradient(135deg, #1e252b 0%, #2e3842 100%);
+      color: #ffffff;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 280px;
+      position: relative;
+    }
+
+    .rc-featured-tag {
+      align-self: flex-start;
+      background: var(--brand-gold);
+      color: #1e252b;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 4px;
+    }
+
+    .rc-metric-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-top: 24px;
+    }
+
+    .rc-metric-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .rc-metric strong {
+      display: block;
+      font-size: 22px;
+      color: var(--brand-gold);
+    }
+
+    .rc-metric span {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .rc-featured-body {
+      padding: 34px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .rc-meta {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--brand-red);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rc-meta span.date {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .rc-featured-body h2 {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .rc-featured-body p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .rc-read-btn {
+      align-self: flex-start;
+      background: var(--brand-gold);
+      color: #1e252b;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .rc-read-btn:hover {
+      background: var(--brand-gold-hover);
+    }
+
+    /* 3-Column Blog Grid */
+    .rc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .rc-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .rc-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .rc-card-thumb {
+      height: 155px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .thumb-1 { background: linear-gradient(135deg, #f3f5f8 0%, #e7ecf2 100%); }
+    .thumb-2 { background: linear-gradient(135deg, #fdf3f2 0%, #fae4e1 100%); }
+    .thumb-3 { background: linear-gradient(135deg, #fef9ec 0%, #fcf0cf 100%); }
+
+    .rc-card-pill {
+      align-self: flex-start;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .rc-card-stat {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .rc-card-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .rc-card-body h3 {
+      font-size: 17.5px;
+      font-weight: 700;
+      line-height: 1.38;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .rc-card-body p {
+      font-size: 13.8px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .rc-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .rc-card-link {
+      color: var(--brand-red);
+      font-weight: 700;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .rc-card-link:hover {
+      text-decoration: underline;
+    }
+
+    .rc-empty {
+      display: none;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-soft);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    /* Mid-Page Consultation CTA Banner (matching RankCare CTA) */
+    .rc-cta-banner {
+      margin-top: 56px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 38px 32px;
+      text-align: center;
+    }
+
+    .rc-cta-banner h3 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .rc-cta-banner p {
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto 22px;
+      font-size: 15px;
+    }
+
+    /* Custom Agency Footer */
+    .rc-footer {
+      background: var(--bg-footer);
+      color: #d1d8e0;
+      padding: 56px 24px 28px;
+    }
+
+    .rc-footer-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+      gap: 36px;
+      padding-bottom: 42px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .rc-footer-logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .rc-footer-logo span.red {
+      color: var(--brand-red);
+    }
+
+    .rc-footer-desc {
+      font-size: 13.8px;
+      color: #9aa5b4;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .rc-footer h4 {
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: 0.2px;
+    }
+
+    .rc-footer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.8px;
+      color: #9aa5b4;
+    }
+
+    .rc-footer ul a:hover {
+      color: var(--brand-gold);
+    }
+
+    .rc-newsletter {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .rc-newsletter input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .rc-newsletter button {
+      background: var(--brand-gold);
+      color: #1e252b;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .rc-footer-bottom {
+      max-width: 1180px;
+      margin: 22px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: #8b96a5;
+    }
+
+    .rc-footer-bottom span.brand {
+      color: var(--brand-red);
+      font-weight: 600;
+    }
+
+    /* Article Reader Modal */
+    .rc-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 26, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .rc-modal-backdrop.open {
+      display: flex;
+    }
+
+    .rc-modal {
+      background: #ffffff;
+      max-width: 680px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 32px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+
+    .rc-modal-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: var(--bg-soft);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .rc-modal h2 {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 10px 0 14px;
+      line-height: 1.3;
+    }
+
+    .rc-modal p {
+      font-size: 15px;
+      color: #3a4450;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 920px) {
+      .rc-featured {
+        grid-template-columns: 1fr;
+      }
+      .rc-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .rc-footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .rc-nav-links {
+        display: none;
+      }
+      .rc-grid {
+        grid-template-columns: 1fr;
+      }
+      .rc-footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="rc-header">
+    <div class="rc-nav-wrap">
+      <a href="#top" class="rc-logo">
+        <span class="rc-logo-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </span>
+        <span><span class="red">Rank</span>Care</span>
+      </a>
+
+      <nav class="rc-nav-links">
+        <a href="https://www.rankcare.net" target="_blank">Home</a>
+        <a href="https://www.rankcare.net" target="_blank">Digital PR Link</a>
+        <a href="#blog-grid" class="active">Blog</a>
+        <a href="#consultation">Free Consultation</a>
+        <a href="#footer">Contact</a>
+      </nav>
+
+      <a href="#consultation" class="rc-nav-cta">Book Free Consultation</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="rc-hero" id="top">
+    <span class="rc-badge">RankCare SEO & Link Building Knowledge Hub</span>
+    <h1>Data-Driven SEO Link Building & Digital PR Insights</h1>
+    <p>Actionable white-hat link acquisition playbooks, authority building strategies, and AI search visibility frameworks curated by the RankCare editorial team.</p>
+  </section>
+
+  <!-- Main Blog Grid Section -->
+  <main class="rc-container" id="blog-grid">
+    <!-- Category Filters + Search -->
+    <div class="rc-controls">
+      <div class="rc-tabs" id="categoryTabs">
+        <button class="rc-tab active" data-cat="All">All Articles (6)</button>
+        <button class="rc-tab" data-cat="Link Building">Link Building</button>
+        <button class="rc-tab" data-cat="Digital PR">Digital PR</button>
+        <button class="rc-tab" data-cat="AI & Search">AI & Search</button>
+      </div>
+
+      <div class="rc-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search SEO & backlink guides..." />
+      </div>
+    </div>
+
+    <!-- Featured Spotlight Article -->
+    <article class="rc-featured" id="featuredCard">
+      <div class="rc-featured-visual">
+        <span class="rc-featured-tag">Featured Case Study</span>
+        <div>
+          <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 6px;">SEO Performance Overview</p>
+          <h3 style="font-size: 20px; font-weight: 700;">How White-Hat Contextual Backlinks Boost Domain Authority & Organic Traffic</h3>
+          <div class="rc-metric-box">
+            <div class="rc-metric-row">
+              <div class="rc-metric">
+                <strong>+184%</strong>
+                <span>Organic Traffic</span>
+              </div>
+              <div class="rc-metric">
+                <strong>DR 72</strong>
+                <span>Authority Score</span>
+              </div>
+              <div class="rc-metric">
+                <strong>100%</strong>
+                <span>Manual Outreach</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rc-featured-body">
+        <div class="rc-meta">
+          <span>Link Building</span>
+          <span>•</span>
+          <span class="date">Dec 08, 2026 • 6 Min Read</span>
+        </div>
+        <h2>Quality Over Quantity: Building Authority Backlinks That Survive Core Updates</h2>
+        <p>Discover how manual publisher outreach, editorial relevance, and transparent backlink reporting outperform automated link schemes for sustainable search engine rankings.</p>
+        <button class="rc-read-btn" onclick="openArticle(0)">Read Full Guide →</button>
+      </div>
+    </article>
+
+    <!-- Responsive 3-Column Blog Grid -->
+    <section class="rc-grid" id="postsGrid"></section>
+
+    <div class="rc-empty" id="emptyState">
+      No matching articles found. Try clearing your search filter or selecting "All Articles".
+    </div>
+
+    <!-- Consultation CTA -->
+    <section class="rc-cta-banner" id="consultation">
+      <h3>Ready to Strengthen Your Website Authority?</h3>
+      <p>Get a customized backlink audit, competitor gap analysis, and white-hat outreach roadmap tailored to your niche.</p>
+      <a href="#footer" class="rc-read-btn" style="display: inline-block;">Talk To Our Expert For Free Consultation</a>
+    </section>
+  </main>
+
+  <!-- Custom Multi-Column Agency Footer -->
+  <footer class="rc-footer" id="footer">
+    <div class="rc-footer-grid">
+      <div>
+        <div class="rc-footer-logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span><span class="red">Rank</span>Care</span>
+        </div>
+        <p class="rc-footer-desc">
+          Data-driven SEO link building and Digital PR agency helping businesses build real search authority, editorial backlinks, and sustainable organic growth.
+        </p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="https://www.rankcare.net" target="_blank">Home</a></li>
+          <li><a href="https://www.rankcare.net" target="_blank">Digital PR Link</a></li>
+          <li><a href="#blog-grid">SEO Blog & Guides</a></li>
+          <li><a href="#consultation">Free Consultation</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Link Building Services</h4>
+        <ul>
+          <li><a href="#consultation">Manual Blogger Outreach</a></li>
+          <li><a href="#consultation">Digital PR Placements</a></li>
+          <li><a href="#consultation">Competitor Backlink Audit</a></li>
+          <li><a href="#consultation">AI & LLM Brand Citations</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Weekly SEO Playbooks</h4>
+        <p style="font-size: 13.5px; color: #9aa5b4;">Get actionable link building tips and case studies delivered to your inbox.</p>
+        <form class="rc-newsletter" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed ✓';">
+          <input type="email" placeholder="Enter your work email" required />
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="rc-footer-bottom">
+      <div>Copyright © 2026. <span class="brand">RankCare</span>. All Rights Reserved.</div>
+      <div>White-Hat SEO Link Building • Transparent Reporting</div>
+    </div>
+  </footer>
+
+  <!-- Interactive Article Modal -->
+  <div class="rc-modal-backdrop" id="articleModal" onclick="if(event.target===this) closeModal()">
+    <div class="rc-modal">
+      <button class="rc-modal-close" onclick="closeModal()">✕</button>
+      <div class="rc-meta" id="modalMeta"></div>
+      <h2 id="modalTitle"></h2>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const articles = [
+      {
+        title: "Quality Over Quantity: Building Authority Backlinks That Survive Core Updates",
+        category: "Link Building",
+        date: "Dec 08, 2026",
+        readTime: "6 Min Read",
+        stat: "White-Hat Outreach Framework",
+        thumbClass: "thumb-1",
+        excerpt: "Discover how manual publisher outreach, editorial relevance, and transparent backlink reporting outperform automated link schemes.",
+        content: [
+          "Search engines evaluate backlinks based on topical relevance, editorial placement, and real organic traffic—not inflated third-party metrics or private blog networks.",
+          "At RankCare, every campaign starts with a deep competitor backlink gap analysis followed by 100% manual outreach to vetted industry publications.",
+          "Clients receive transparent monthly reporting detailing every live URL, anchor text distribution, and organic keyword movement."
+        ]
+      },
+      {
+        title: "Digital PR Link Building: Earning High-Authority Editorial Mentions at Scale",
+        category: "Digital PR",
+        date: "Dec 05, 2026",
+        readTime: "5 Min Read",
+        stat: "DR 65+ Editorial Placements",
+        thumbClass: "thumb-2",
+        excerpt: "Learn how data-backed industry studies and journalist outreach earn natural backlinks from trusted news and niche websites.",
+        content: [
+          "Digital PR bridges brand storytelling and technical SEO by pitching original data insights to journalists and editors.",
+          "Unlike standard guest posts, editorial PR placements attract natural referral traffic and reinforce brand trust signals across search engines."
+        ]
+      },
+      {
+        title: "Content Built for Search Engines & AI Answers: Why Brand Citations Matter",
+        category: "AI & Search",
+        date: "Dec 02, 2026",
+        readTime: "4 Min Read",
+        stat: "AI Search & LLM Visibility",
+        thumbClass: "thumb-3",
+        excerpt: "AI-powered answer engines prioritize credible sources backed by strong off-page trust signals and authoritative citations.",
+        content: [
+          "As search evolves toward AI-generated answers, websites referenced across authoritative domains are far more likely to be cited and recommended.",
+          "Combining helpful, structured on-page content with high-authority contextual backlinks ensures visibility across both traditional SERPs and AI search experiences."
+        ]
+      },
+      {
+        title: "Our 5-Step Manual Outreach Process Explained From Audit to Live Link",
+        category: "Link Building",
+        date: "Nov 28, 2026",
+        readTime: "5 Min Read",
+        stat: "5-Stage Quality Checklist",
+        thumbClass: "thumb-1",
+        excerpt: "A transparent walkthrough of how we analyze your backlink profile, vet publishers, and secure contextual placements.",
+        content: [
+          "Step 1: Website & Competitor Audit. Step 2: Anchor & Target Page Strategy. Step 3: Manual Publisher Outreach. Step 4: Editorial Link Acquisition. Step 5: Monthly Performance Reporting.",
+          "Every prospect is screened for genuine organic traffic, clean outbound link profiles, and strict niche alignment."
+        ]
+      },
+      {
+        title: "How to Audit Competitor Backlink Profiles to Uncover Easy Ranking Wins",
+        category: "Link Building",
+        date: "Nov 24, 2026",
+        readTime: "7 Min Read",
+        stat: "Competitor Gap Blueprint",
+        thumbClass: "thumb-2",
+        excerpt: "Identify the exact referring domains driving your competitors' top rankings and build a repeatable outreach list.",
+        content: [
+          "Analyzing the top 5 ranking pages for your commercial keywords reveals the exact authority threshold and link velocity needed to compete.",
+          "Prioritizing high-relevance referring domains helps close ranking gaps without wasting budget on low-impact directory links."
+        ]
+      },
+      {
+        title: "Anchor Text Strategy in 2026: Balancing Branded, Natural & Target Keywords",
+        category: "Digital PR",
+        date: "Nov 19, 2026",
+        readTime: "4 Min Read",
+        stat: "Safe Anchor Distribution",
+        thumbClass: "thumb-3",
+        excerpt: "Avoid over-optimization penalties while maximizing keyword relevance with a natural, data-backed anchor profile.",
+        content: [
+          "Over-using exact-match anchors is one of the fastest ways to trigger algorithmic link devaluation.",
+          "A healthy profile blends branded anchors, partial-match phrases, and natural contextual phrasing inside well-written editorial content."
+        ]
+      }
+    ];
+
+    let activeCategory = "All";
+
+    function renderPosts() {
+      const grid = document.getElementById("postsGrid");
+      const empty = document.getElementById("emptyState");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = articles.filter((post, idx) => {
+        const matchCat = activeCategory === "All" || post.category === activeCategory;
+        const matchQuery =
+          !query ||
+          post.title.toLowerCase().includes(query) ||
+          post.excerpt.toLowerCase().includes(query) ||
+          post.category.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      grid.innerHTML = "";
+      if (filtered.length === 0) {
+        empty.style.display = "block";
+        return;
+      }
+      empty.style.display = "none";
+
+      filtered.forEach((post) => {
+        const originalIndex = articles.indexOf(post);
+        const card = document.createElement("article");
+        card.className = "rc-card";
+        card.innerHTML = `
+          <div class="rc-card-thumb ${post.thumbClass}">
+            <span class="rc-card-pill">${post.category}</span>
+            <span class="rc-card-stat">${post.stat}</span>
+          </div>
+          <div class="rc-card-body">
+            <div class="rc-meta">
+              <span class="date">${post.date} • ${post.readTime}</span>
+            </div>
+            <h3>${post.title}</h3>
+            <p>${post.excerpt}</p>
+            <div class="rc-card-footer">
+              <span>RankCare Editorial</span>
+              <button class="rc-card-link" onclick="openArticle(${originalIndex})">Read Article →</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("categoryTabs").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("rc-tab")) return;
+      document.querySelectorAll(".rc-tab").forEach((b) => b.classList.remove("active"));
+      e.target.classList.add("active");
+      activeCategory = e.target.dataset.cat;
+      renderPosts();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderPosts);
+
+    function openArticle(index) {
+      const post = articles[index];
+      document.getElementById("modalMeta").innerHTML = `<span>${post.category}</span> <span>•</span> <span class="date">${post.date} • ${post.readTime}</span>`;
+      document.getElementById("modalTitle").textContent = post.title;
+      document.getElementById("modalBody").innerHTML = post.content.map((p) => `<p>${p}</p>`).join("");
+      document.getElementById("articleModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("articleModal").classList.remove("open");
+    }
+
+    renderPosts();
+  </script>
+</body>
+</html>
